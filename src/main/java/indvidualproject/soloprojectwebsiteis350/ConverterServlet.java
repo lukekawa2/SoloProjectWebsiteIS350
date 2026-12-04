@@ -4,14 +4,20 @@ import indvidualproject.soloprojectwebsiteis350.converters.Conversion;
 import indvidualproject.soloprojectwebsiteis350.converters.DistanceConversion;
 import indvidualproject.soloprojectwebsiteis350.converters.WeightConversion;
 import indvidualproject.soloprojectwebsiteis350.converters.MoneyConversion;
+import indvidualproject.soloprojectwebsiteis350.filehandling.FileHandler;
+import indvidualproject.soloprojectwebsiteis350.filehandling.FileParser;
+
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.http.Part;
 
 import java.io.IOException;
+import java.util.List;
 
 @WebServlet(name = "Converter Servlet", value = "/convert")
 public class ConverterServlet extends HttpServlet {

@@ -10,6 +10,31 @@
 
 <h1>Universal Converter</h1>
 
+<h2>Upload File</h2>
+
+<form action = "upload"
+      method = "post"
+      enctype="multipart/form-data">
+    <label for="conversionFile">
+        .txt and .pdf files accepted
+    </label>
+    <br><br>
+
+    <input type = "file"
+           id = "conversionFile"
+           name = "conversionFile"
+           accept = ".txt, .pdf"
+           required>
+
+    <br><br>
+
+    <button type = "submit">
+        Upload and Convert
+    </button>
+
+</form>
+<hr>
+
 <form action="convert" method="post">
 
     <label for="converterType">
@@ -74,6 +99,8 @@
     </button>
 
 </form>
+
+
 
 </body>
 </html>
