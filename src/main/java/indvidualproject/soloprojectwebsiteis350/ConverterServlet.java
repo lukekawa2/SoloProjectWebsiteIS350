@@ -17,14 +17,38 @@ import jakarta.servlet.annotation.MultipartConfig;
 import jakarta.servlet.http.Part;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 
+@MultipartConfig
 @WebServlet(name = "Converter Servlet", value = "/convert")
 public class ConverterServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        Part uploadedFile = request.getPart("file");
+        if (uploadedFile != null){
+            String fileName = uploadedFile.getSubmittedFileName();
+
+            FileHandler fileHandler = new FileHandler();
+            FileParser fileParser = fileHandler.getParser(fileName);
+
+            if (fileParser == null){
+            response.getWriter().println(
+                    "Please upload only .txt or .pdf file types");
+            return;
+            }
+            List<Conversion> conversions = fileParser.parse(uploadedFile.getInputStream());
+            fileParser.parse(uploadedFile.getInputStream());
+            for (Conversion conversion : conversions){ conversion.convert();}
+
+            request.setAttribute("conversions", conversions);
+            request.getRequestDispatcher("results.jsp").forward(request, response);
+
+            return;
+        }
         double value = Double.parseDouble(request.getParameter("value"));
 
         String converterType = request.getParameter("converterType");
