@@ -28,8 +28,8 @@ public class ConverterServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        Part uploadedFile = request.getPart("file");
-        if (uploadedFile != null){
+        Part uploadedFile = request.getPart("conversionFile");
+        if (uploadedFile != null && uploadedFile.getSize()>0){
             String fileName = uploadedFile.getSubmittedFileName();
 
             FileHandler fileHandler = new FileHandler();
@@ -41,14 +41,15 @@ public class ConverterServlet extends HttpServlet {
             return;
             }
             List<Conversion> conversions = fileParser.parse(uploadedFile.getInputStream());
-            fileParser.parse(uploadedFile.getInputStream());
             for (Conversion conversion : conversions){ conversion.convert();}
 
             request.setAttribute("conversions", conversions);
-            request.getRequestDispatcher("results.jsp").forward(request, response);
+            request.getRequestDispatcher("result.jsp").forward(request, response);
 
             return;
         }
+        IO.println("value Parameter:"
+        +request.getParameter("value"));
         double value = Double.parseDouble(request.getParameter("value"));
 
         String converterType = request.getParameter("converterType");

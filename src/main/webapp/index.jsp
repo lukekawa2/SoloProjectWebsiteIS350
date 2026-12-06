@@ -12,7 +12,7 @@
 
 <h2>Upload File</h2>
 
-<form action = "upload"
+<form action = "convert"
       method = "post"
       enctype="multipart/form-data">
     <label for="conversionFile">
