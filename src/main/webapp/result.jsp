@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.util.List"%>
 <%@ page import="indvidualproject.soloprojectwebsiteis350.converters.Conversion"%>
-<%@ page import="java.util.List" %>
+
 
 
 <!DOCTYPE html>
@@ -14,10 +14,10 @@
 
 <h1>Conversion Result</h1>
 <% List<Conversion> conversions = (List<Conversion>) request.getAttribute("conversions");
-if(conversions !=null){
-    %>
+    if(conversions !=null){
+%>
 
-        <h2>
+<h2>
     Uploaded File Conversions Results</h2>
 <table>
     <tr>
@@ -36,12 +36,12 @@ if(conversions !=null){
         <td><%= conversion.getNewValue() %></td>
         <td><%= conversion.getNewType() %></td>
     </tr>
-<%
-    }
-%>
+    <%
+        }
+    %>
 </table>
 <%
-    }else{
+}else{
 %>
 
 <h2>Conversions Results</h2>
