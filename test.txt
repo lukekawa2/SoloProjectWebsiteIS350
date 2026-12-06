@@ -1,3 +1,2 @@
-distance,5,miles,kilometers
-weight,20,pounds,kilograms
-money,100,usd,euro
+10,miles,km
+40,km,miles
